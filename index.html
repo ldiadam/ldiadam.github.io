@@ -200,15 +200,33 @@
     }
     html.dark .section-label { color: var(--teal); }
 
-    /* Flagship Card */
+    /* Flagship Cards */
+    .flagship-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
     .flagship {
       position: relative;
       overflow: hidden;
       border-radius: 24px;
-      padding: 36px;
+      padding: 34px;
       background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 58%, #0E4D5C 100%);
       color: #FFFFFF;
       box-shadow: 0 20px 50px rgba(16, 41, 61, 0.2);
+    }
+    .flagship.crossmouse {
+      background: linear-gradient(135deg, #0B1120 0%, #172554 58%, #1E3A8A 100%);
+      box-shadow: 0 20px 50px rgba(23, 37, 84, 0.22);
+    }
+    .flagship.crossmouse .tag {
+      color: #93C5FD;
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(147, 197, 253, 0.35);
+    }
+    .btn-blue {
+      background: #3B82F6;
+      color: #FFFFFF;
     }
     .flagship-top {
       display: flex;
@@ -384,25 +402,45 @@
       </div>
     </section>
 
-    <!-- Flagship Project -->
+    <!-- Flagship Projects -->
     <section id="featured">
-      <div class="section-label" data-i18n="sec_featured">Flagship Project</div>
-      <div class="flagship">
-        <div class="flagship-top">
-          <img src="./assets/openhr-icon.png" alt="openHR" />
-          <div>
-            <h2>openHR</h2>
-            <span class="tag" data-i18n="openhr_tag">Free HRIS · Web + Android App</span>
+      <div class="section-label" data-i18n="sec_featured">Featured Projects</div>
+      <div class="flagship-stack">
+        <div class="flagship">
+          <div class="flagship-top">
+            <img src="./assets/openhr-icon.png" alt="openHR" />
+            <div>
+              <h2>openHR</h2>
+              <span class="tag" data-i18n="openhr_tag">Free HRIS · Web + Android App</span>
+            </div>
+          </div>
+          <p data-i18n="openhr_desc">
+            A complete HR, GPS &amp; face-verified attendance, payroll (PPh 21 &amp; BPJS), leave, claims, petty cash, task management, and onboarding suite. Free to self-host forever — with optional Done-For-You setup for business owners who want to go live fast.
+          </p>
+          <div class="actions">
+            <a href="https://ldiadam.github.io/openHR/" target="_blank" rel="noopener noreferrer" class="btn btn-teal" data-i18n="openhr_site">Visit Landing Page</a>
+            <a href="https://openhr-demo.madadigital.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light" data-i18n="openhr_demo">Try Live Demo</a>
+            <a href="https://play.google.com/store/apps/details?id=id.openhr.ess" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light">Google Play</a>
+            <a href="https://github.com/ldiadam/openHR" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light">GitHub</a>
           </div>
         </div>
-        <p data-i18n="openhr_desc">
-          A complete HR, GPS &amp; face-verified attendance, payroll (PPh 21 &amp; BPJS), leave, claims, petty cash, task management, and onboarding suite. Free to self-host forever — with optional Done-For-You setup for business owners who want to go live fast.
-        </p>
-        <div class="actions">
-          <a href="https://ldiadam.github.io/openHR/" target="_blank" rel="noopener noreferrer" class="btn btn-teal" data-i18n="openhr_site">Visit Landing Page</a>
-          <a href="https://openhr-demo.madadigital.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light" data-i18n="openhr_demo">Try Live Demo</a>
-          <a href="https://play.google.com/store/apps/details?id=id.openhr.ess" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light">Google Play</a>
-          <a href="https://github.com/ldiadam/openHR" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light">GitHub</a>
+
+        <div class="flagship crossmouse">
+          <div class="flagship-top">
+            <img src="./assets/crossmouse-icon.svg" alt="CrossMouse" />
+            <div>
+              <h2>CrossMouse</h2>
+              <span class="tag" data-i18n="cm_tag">Windows &amp; macOS · Pure C11 · ~200 KB</span>
+            </div>
+          </div>
+          <p data-i18n="cm_desc">
+            Share one mouse and keyboard seamlessly across Windows and macOS over your local network. Written in pure C11 with zero external dependencies (~1.6 MB RAM).
+          </p>
+          <div class="actions">
+            <a href="https://ldiadam.github.io/crossmouse/" target="_blank" rel="noopener noreferrer" class="btn btn-blue" data-i18n="cm_site">Visit Website</a>
+            <a href="https://github.com/ldiadam/crossmouse/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light" data-i18n="cm_download">Download Latest</a>
+            <a href="https://github.com/ldiadam/crossmouse" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light">GitHub</a>
+          </div>
         </div>
       </div>
     </section>
@@ -433,15 +471,15 @@
           <span class="card-link">github.com/ldiadam/BillFlare →</span>
         </a>
 
-        <a class="card" href="https://github.com/ldiadam/crossmouse" target="_blank" rel="noopener noreferrer">
+        <a class="card" href="https://github.com/ldiadam/jellytube" target="_blank" rel="noopener noreferrer">
           <div>
             <div class="card-head">
-              <h3>crossmouse</h3>
-              <span class="lang-tag">C</span>
+              <h3>jellytube</h3>
+              <span class="lang-tag">Python</span>
             </div>
-            <p data-i18n="p_crossmouse">Low-latency cross-platform mouse and desktop input utility written in C.</p>
+            <p data-i18n="p_jellytube">YouTube-to-Jellyfin media automation utility for self-hosted home media servers.</p>
           </div>
-          <span class="card-link">github.com/ldiadam/crossmouse →</span>
+          <span class="card-link">github.com/ldiadam/jellytube →</span>
         </a>
 
         <a class="card" href="https://github.com/ldiadam/voltspool" target="_blank" rel="noopener noreferrer">
@@ -539,15 +577,19 @@
         hero_sub: "Hi, I'm Rinaldi Adam (@ldiadam). I design and ship fast web & Android apps that help SMEs automate HR, payroll, billing, and daily operations — without bloated monthly per-seat fees.",
         cta_openhr: 'Explore openHR →',
         cta_email: 'Email Me',
-        sec_featured: 'Flagship Project',
+        sec_featured: 'Featured Projects',
         openhr_tag: 'Free HRIS · Web + Android App',
         openhr_desc: 'A complete HR, GPS & face-verified attendance, payroll (PPh 21 & BPJS), leave, claims, petty cash, task management, and onboarding suite. Free to self-host forever — with optional Done-For-You setup for business owners who want to go live fast.',
         openhr_site: 'Visit Landing Page',
         openhr_demo: 'Try Live Demo',
+        cm_tag: 'Windows & macOS · Pure C11 · ~200 KB',
+        cm_desc: 'Share one mouse and keyboard seamlessly across Windows and macOS over your local network. Written in pure C11 with zero external dependencies (~1.6 MB RAM).',
+        cm_site: 'Visit Website',
+        cm_download: 'Download Latest',
         sec_projects: 'Selected Projects',
         p_docusign: 'Self-hosted electronic document signing workflow for employment contracts and company approvals.',
         p_billflare: 'Lightweight billing, invoicing, and payment tracking web application built for small teams.',
-        p_crossmouse: 'Low-latency cross-platform mouse and desktop input utility written in C.',
+        p_jellytube: 'YouTube-to-Jellyfin media automation utility for self-hosted home media servers.',
         p_voltspool: 'Fast, lightweight background job & automation utility written in Go.',
         p_invoice: 'Automated invoice data extraction and parsing tool for accounting workflows.',
         p_immich: 'Automated media backup and uploader utility for self-hosted photo libraries.',
@@ -576,10 +618,14 @@
         openhr_desc: 'Sistem HR lengkap: absensi GPS & verifikasi wajah, payroll (PPh 21 & BPJS), cuti, klaim, petty cash, manajemen tugas, dan onboarding. Gratis dipasang sendiri, atau gunakan jasa setup terima beres agar langsung siap pakai.',
         openhr_site: 'Buka Halaman openHR',
         openhr_demo: 'Coba Demo Langsung',
+        cm_tag: 'Windows & macOS · Pure C11 · ~200 KB',
+        cm_desc: 'Berbagi satu mouse dan keyboard secara mulus antara Windows dan macOS melalui jaringan lokal. Ditulis dalam C11 murni tanpa dependensi eksternal (~1,6 MB RAM).',
+        cm_site: 'Buka Website',
+        cm_download: 'Unduh Rilis Terbaru',
         sec_projects: 'Proyek Pilihan',
         p_docusign: 'Sistem tanda tangan dokumen elektronik self-hosted untuk kontrak kerja dan persetujuan perusahaan.',
         p_billflare: 'Aplikasi web penagihan, faktur, dan pencatatan pembayaran yang ringan untuk tim kecil.',
-        p_crossmouse: 'Utilitas input mouse lintas platform berlatensi rendah yang ditulis dalam bahasa C.',
+        p_jellytube: 'Utilitas otomatisasi media YouTube ke Jellyfin untuk server media mandiri.',
         p_voltspool: 'Utilitas otomatisasi & antrean pekerjaan latar belakang yang cepat berbasis Go.',
         p_invoice: 'Alat ekstraksi dan pembacaan data faktur otomatis untuk alur kerja akuntansi.',
         p_immich: 'Utilitas pencadangan dan unggah media otomatis untuk pustaka foto self-hosted.',
