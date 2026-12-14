@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rinaldi Adam (ldiadam) — Software Builder &amp; Creator of openHR</title>
+  <meta name="description" content="Independent software builder creating practical HR, payroll, web, and Android tools for businesses. Creator of openHR." />
+  <link rel="icon" type="image/png" href="./assets/openhr-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --navy: #10293D;
+      --navy-deep: #091926;
+      --teal: #14D8B4;
+      --teal-dark: #0F766E;
+      --teal-soft: #E6FBF6;
+    }
+    html.dark {
+      --bg: #090D16;
+      --surface: #111827;
+      --surface-soft: #1E293B;
+      --border: #1F2937;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --teal-soft: rgba(20, 216, 180, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(20, 216, 180, 0.2);
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .pill-btn:hover { border-color: var(--teal-dark); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    html.dark .status-pill { color: var(--teal); }
+    .status-pill span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal-dark);
+    }
+    html.dark .status-pill span.dot { background: var(--teal); }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      max-width: 740px;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    html.dark .btn-primary {
+      background: var(--teal);
+      color: var(--navy-deep);
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: var(--navy-deep);
+    }
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: #94A3B8; }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* Section */
+    section { padding: 40px 0; }
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-dark);
+      margin-bottom: 16px;
+    }
+    html.dark .section-label { color: var(--teal); }
+
+    /* Flagship Card */
+    .flagship {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 36px;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 58%, #0E4D5C 100%);
+      color: #FFFFFF;
+      box-shadow: 0 20px 50px rgba(16, 41, 61, 0.2);
+    }
+    .flagship-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .flagship-top img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .flagship h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .flagship .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+      background: rgba(20, 216, 180, 0.14);
+      border: 1px solid rgba(20, 216, 180, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+    .flagship p {
+      color: rgba(226, 232, 240, 0.88);
+      font-size: 15px;
+      max-width: 680px;
+      margin-bottom: 22px;
+    }
+
+    /* Projects Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .card:hover {
+      border-color: var(--teal-dark);
+      transform: translateY(-2px);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .lang-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .card-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+    html.dark .card-link { color: var(--teal); }
+
+    /* Contact Box */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .contact-box h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .contact-box p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0 36px; }
+      .flagship { padding: 24px; }
+      .contact-box { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        <span>Rinaldi Adam</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#featured" data-i18n="nav_featured">Featured</a>
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="controls">
+        <button type="button" id="lang-btn" class="pill-btn">ID</button>
+        <button type="button" id="theme-btn" class="pill-btn" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span data-i18n="hero_pill">Available for HRIS Setup &amp; Custom Software Projects</span>
+      </div>
+      <h1 data-i18n="hero_title">I build practical business software &amp; self-hosted tools.</h1>
+      <p data-i18n="hero_sub">
+        Hi, I'm Rinaldi Adam (@ldiadam). I design and ship fast web &amp; Android apps that help SMEs automate HR, payroll, billing, and daily operations — without bloated monthly per-seat fees.
+      </p>
+      <div class="actions">
+        <a href="https://ldiadam.github.io/openHR/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="cta_openhr">Explore openHR →</a>
+        <a href="mailto:rinaldiadam@live.com" class="btn btn-outline" data-i18n="cta_email">Email Me</a>
+        <a href="https://github.com/ldiadam" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+      </div>
+    </section>
+
+    <!-- Flagship Project -->
+    <section id="featured">
+      <div class="section-label" data-i18n="sec_featured">Flagship Project</div>
+      <div class="flagship">
+        <div class="flagship-top">
+          <img src="./assets/openhr-icon.png" alt="openHR" />
+          <div>
+            <h2>openHR</h2>
+            <span class="tag" data-i18n="openhr_tag">Free HRIS · Web + Android App</span>
+          </div>
+        </div>
+        <p data-i18n="openhr_desc">
+          A complete HR, GPS &amp; face-verified attendance, payroll (PPh 21 &amp; BPJS), leave, claims, petty cash, task management, and onboarding suite. Free to self-host forever — with optional Done-For-You setup for business owners who want to go live fast.
+        </p>
+        <div class="actions">
+          <a href="https://ldiadam.github.io/openHR/" target="_blank" rel="noopener noreferrer" class="btn btn-teal" data-i18n="openhr_site">Visit Landing Page</a>
+          <a href="https://openhr-demo.madadigital.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light" data-i18n="openhr_demo">Try Live Demo</a>
+          <a href="https://play.google.com/store/apps/details?id=id.openhr.ess" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light">Google Play</a>
+          <a href="https://github.com/ldiadam/openHR" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Open-Source Projects -->
+    <section id="projects">
+      <div class="section-label" data-i18n="sec_projects">Selected Projects</div>
+      <div class="grid-3">
+        <a class="card" href="https://github.com/ldiadam/openDocuSign" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-head">
+              <h3>openDocuSign</h3>
+              <span class="lang-tag">Ruby</span>
+            </div>
+            <p data-i18n="p_docusign">Self-hosted electronic document signing workflow for employment contracts and company approvals.</p>
+          </div>
+          <span class="card-link">github.com/ldiadam/openDocuSign →</span>
+        </a>
+
+        <a class="card" href="https://github.com/ldiadam/BillFlare" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-head">
+              <h3>BillFlare</h3>
+              <span class="lang-tag">TypeScript</span>
+            </div>
+            <p data-i18n="p_billflare">Lightweight billing, invoicing, and payment tracking web application built for small teams.</p>
+          </div>
+          <span class="card-link">github.com/ldiadam/BillFlare →</span>
+        </a>
+
+        <a class="card" href="https://github.com/ldiadam/crossmouse" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-head">
+              <h3>crossmouse</h3>
+              <span class="lang-tag">C</span>
+            </div>
+            <p data-i18n="p_crossmouse">Low-latency cross-platform mouse and desktop input utility written in C.</p>
+          </div>
+          <span class="card-link">github.com/ldiadam/crossmouse →</span>
+        </a>
+
+        <a class="card" href="https://github.com/ldiadam/voltspool" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-head">
+              <h3>voltspool</h3>
+              <span class="lang-tag">Go</span>
+            </div>
+            <p data-i18n="p_voltspool">Fast, lightweight background job &amp; automation utility written in Go.</p>
+          </div>
+          <span class="card-link">github.com/ldiadam/voltspool →</span>
+        </a>
+
+        <a class="card" href="https://github.com/ldiadam/elcome-invoice-parser" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-head">
+              <h3>elcome-invoice-parser</h3>
+              <span class="lang-tag">Go</span>
+            </div>
+            <p data-i18n="p_invoice">Automated invoice data extraction and parsing tool for accounting workflows.</p>
+          </div>
+          <span class="card-link">github.com/ldiadam/elcome-invoice-parser →</span>
+        </a>
+
+        <a class="card" href="https://github.com/ldiadam/immich-uploader" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-head">
+              <h3>immich-uploader</h3>
+              <span class="lang-tag">Go</span>
+            </div>
+            <p data-i18n="p_immich">Automated media backup and uploader utility for self-hosted photo libraries.</p>
+          </div>
+          <span class="card-link">github.com/ldiadam/immich-uploader →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="section-label" data-i18n="sec_services">How I Can Help</div>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3 data-i18n="s1_t" style="margin-bottom:8px;">Done-For-You openHR Setup</h3>
+            <p data-i18n="s1_d">Private deployment on your domain, company branding, offer letters &amp; payslips, shift/geofence rules, employee import, and team walkthrough.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3 data-i18n="s2_t" style="margin-bottom:8px;">Custom Web &amp; Android Apps</h3>
+            <p data-i18n="s2_d">Tailored internal tools, portals, and native Android companion apps built to fit your company's real workflow.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3 data-i18n="s3_t" style="margin-bottom:8px;">Business Automation</h3>
+            <p data-i18n="s3_d">Invoice parsers, automated PDF/Excel reporting, e-signature pipelines, and self-hosted infrastructure setup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <h2 data-i18n="c_title">Need help setting up openHR or building a custom tool?</h2>
+          <p data-i18n="c_desc">Send a quick email with what your team needs — I'll reply with a clear plan and timeline.</p>
+        </div>
+        <a href="mailto:rinaldiadam@live.com?subject=Project%20%2F%20openHR%20Setup%20Inquiry" class="btn btn-primary">rinaldiadam@live.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© <span id="year"></span> Rinaldi Adam · mdig.web.id</div>
+      <div class="actions" style="gap:16px;font-weight:600;">
+        <a href="https://github.com/ldiadam" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://ldiadam.github.io/openHR/" target="_blank" rel="noopener noreferrer">openHR</a>
+        <a href="mailto:rinaldiadam@live.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const COPY = {
+      en: {
+        nav_featured: 'Featured',
+        nav_projects: 'Projects',
+        nav_services: 'Services',
+        nav_contact: 'Contact',
+        hero_pill: 'Available for HRIS Setup & Custom Software Projects',
+        hero_title: 'I build practical business software & self-hosted tools.',
+        hero_sub: "Hi, I'm Rinaldi Adam (@ldiadam). I design and ship fast web & Android apps that help SMEs automate HR, payroll, billing, and daily operations — without bloated monthly per-seat fees.",
+        cta_openhr: 'Explore openHR →',
+        cta_email: 'Email Me',
+        sec_featured: 'Flagship Project',
+        openhr_tag: 'Free HRIS · Web + Android App',
+        openhr_desc: 'A complete HR, GPS & face-verified attendance, payroll (PPh 21 & BPJS), leave, claims, petty cash, task management, and onboarding suite. Free to self-host forever — with optional Done-For-You setup for business owners who want to go live fast.',
+        openhr_site: 'Visit Landing Page',
+        openhr_demo: 'Try Live Demo',
+        sec_projects: 'Selected Projects',
+        p_docusign: 'Self-hosted electronic document signing workflow for employment contracts and company approvals.',
+        p_billflare: 'Lightweight billing, invoicing, and payment tracking web application built for small teams.',
+        p_crossmouse: 'Low-latency cross-platform mouse and desktop input utility written in C.',
+        p_voltspool: 'Fast, lightweight background job & automation utility written in Go.',
+        p_invoice: 'Automated invoice data extraction and parsing tool for accounting workflows.',
+        p_immich: 'Automated media backup and uploader utility for self-hosted photo libraries.',
+        sec_services: 'How I Can Help',
+        s1_t: 'Done-For-You openHR Setup',
+        s1_d: 'Private deployment on your domain, company branding, offer letters & payslips, shift/geofence rules, employee import, and team walkthrough.',
+        s2_t: 'Custom Web & Android Apps',
+        s2_d: "Tailored internal tools, portals, and native Android companion apps built to fit your company's real workflow.",
+        s3_t: 'Business Automation',
+        s3_d: 'Invoice parsers, automated PDF/Excel reporting, e-signature pipelines, and self-hosted infrastructure setup.',
+        c_title: 'Need help setting up openHR or building a custom tool?',
+        c_desc: "Send a quick email with what your team needs — I'll reply with a clear plan and timeline."
+      },
+      id: {
+        nav_featured: 'Unggulan',
+        nav_projects: 'Proyek',
+        nav_services: 'Layanan',
+        nav_contact: 'Kontak',
+        hero_pill: 'Tersedia untuk Jasa Setup HRIS & Pengembangan Software Kustom',
+        hero_title: 'Saya membangun software bisnis praktis & aplikasi self-hosted.',
+        hero_sub: 'Halo, saya Rinaldi Adam (@ldiadam). Saya merancang aplikasi web & Android yang membantu bisnis mengotomatiskan HR, payroll, penagihan, dan operasional harian — tanpa biaya langganan per karyawan.',
+        cta_openhr: 'Lihat openHR →',
+        cta_email: 'Kirim Email',
+        sec_featured: 'Proyek Unggulan',
+        openhr_tag: 'HRIS Gratis · Web + Aplikasi Android',
+        openhr_desc: 'Sistem HR lengkap: absensi GPS & verifikasi wajah, payroll (PPh 21 & BPJS), cuti, klaim, petty cash, manajemen tugas, dan onboarding. Gratis dipasang sendiri, atau gunakan jasa setup terima beres agar langsung siap pakai.',
+        openhr_site: 'Buka Halaman openHR',
+        openhr_demo: 'Coba Demo Langsung',
+        sec_projects: 'Proyek Pilihan',
+        p_docusign: 'Sistem tanda tangan dokumen elektronik self-hosted untuk kontrak kerja dan persetujuan perusahaan.',
+        p_billflare: 'Aplikasi web penagihan, faktur, dan pencatatan pembayaran yang ringan untuk tim kecil.',
+        p_crossmouse: 'Utilitas input mouse lintas platform berlatensi rendah yang ditulis dalam bahasa C.',
+        p_voltspool: 'Utilitas otomatisasi & antrean pekerjaan latar belakang yang cepat berbasis Go.',
+        p_invoice: 'Alat ekstraksi dan pembacaan data faktur otomatis untuk alur kerja akuntansi.',
+        p_immich: 'Utilitas pencadangan dan unggah media otomatis untuk pustaka foto self-hosted.',
+        sec_services: 'Layanan yang Tersedia',
+        s1_t: 'Jasa Setup openHR Terima Beres',
+        s1_d: 'Instalasi pribadi di domain Anda, branding logo & kop surat, pengaturan shift/geofence, impor data karyawan, dan sesi panduan tim.',
+        s2_t: 'Aplikasi Web & Android Kustom',
+        s2_d: 'Sistem internal, portal operasional, dan aplikasi Android yang dirancang khusus mengikuti alur kerja perusahaan Anda.',
+        s3_t: 'Otomatisasi Bisnis',
+        s3_d: 'Parser faktur, laporan PDF/Excel otomatis, integrasi e-signature, dan pengaturan infrastruktur mandiri.',
+        c_title: 'Butuh bantuan setup openHR atau pembuatan sistem kustom?',
+        c_desc: 'Kirim email singkat mengenai kebutuhan tim Anda — saya akan membalas dengan rencana kerja dan estimasi waktu yang jelas.'
+      }
+    };
+
+    let lang = 'en';
+    try {
+      const saved = localStorage.getItem('ldiadam_lang');
+      if (saved === 'id' || saved === 'en') lang = saved;
+      else if (navigator.language && navigator.language.toLowerCase().startsWith('id')) lang = 'id';
+    } catch {}
+
+    function applyLang(next) {
+      lang = next;
+      const dict = COPY[lang] || COPY.en;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.getElementById('lang-btn').textContent = lang === 'en' ? 'ID' : 'EN';
+      try { localStorage.setItem('ldiadam_lang', lang); } catch {}
+    }
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-btn').textContent = dark ? '☀️' : '🌙';
+      try { localStorage.setItem('ldiadam_theme', dark ? 'dark' : 'light'); } catch {}
+    }
+
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'en' ? 'id' : 'en'));
+    document.getElementById('theme-btn').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    applyLang(lang);
+    let initialDark = false;
+    try { initialDark = localStorage.getItem('ldiadam_theme') === 'dark'; } catch {}
+    applyTheme(initialDark);
+  </script>
+</body>
+</html>
